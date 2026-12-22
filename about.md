@@ -2,16 +2,16 @@
 layout: page
 title: About
 permalink: /about/
-description: Background and interests from Alex Dupler's original blog biography.
+description: About Alex Dupler, a Senior BI Engineer in Azure Data at Microsoft.
 ---
 
-<aside class="archive-notice" aria-label="Biography status"><strong>Original biography.</strong> This is the background published with the original blog, retained for context. Roles and time-sensitive details have not been updated.</aside>
+I'm a Senior BI Engineer in Azure Data at Microsoft. I build semantic models, ETL pipelines, and agentic workflows for the teams behind Fabric and Microsoft's other data products. I also get to try out new Fabric features on real work, which is where a lot of this blog comes from.
 
-I'm a Business Analyst at Microsoft. I work in Field Sales Ops for [Microsoft Advertising](https://advertising.microsoft.com/home?s_cid=dig-src_uhfcons), a large sales force responsible for selling over [$7 billon](https://view.officeapps.live.com/op/view.aspx?src=https://c.s-microsoft.com/en-us/CMSFiles/MSFT_FY18Q4_10K.docx?version=b04fa6cd-ed0e-a4ea-6f4f-05c9f644b8a2) in advertisements, mostly search ads on Bing.
+Before that I spent nearly 10 years working with Microsoft Advertising, first as a consultant and business analyst in sales operations, then as a program manager. I co-founded a data warehouse program there and led it for 8 years.
 
-I studied chemistry in college, and spent 5 years working in commercial laboratories in the enviromental testing industry before going to Microsoft. I did everything from benchwork to process improvement and data management to general IT work.
+I studied chemistry in college, and spent 5 years working in commercial laboratories in the environmental testing industry before I got into BI full time. I did everything from benchwork to process improvement and data management to general IT work. That's also where I built my first Power BI dashboards.
 
-I used to be obsessed with long distance running, and then lindy hop, but these days its all Power BI all the time.
+I used to be obsessed with long distance running, and then lindy hop, and then it was all Power BI all the time. These days it's Fabric Apps, and seeing how fast I can make them.
 
 ## Site analytics
 

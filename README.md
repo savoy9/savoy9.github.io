@@ -70,9 +70,8 @@ Do not commit that preview copy. Publishing requires an intentional move to
 Never put unpublished Markdown in an ordinary `drafts/` directory.
 
 The 2019 posts are an archive, not technically re-reviewed guidance. Their dates
-and code semantics are preserved. The About page retains its original biography
-with a status notice; updating the biography or validating current Power BI
-behavior requires an editorial review.
+and code semantics are preserved. Updating the About page
+biography or validating current Power BI behavior requires an editorial review.
 
 ## Production build and checks
 
