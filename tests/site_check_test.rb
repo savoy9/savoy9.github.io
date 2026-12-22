@@ -3,6 +3,8 @@ require "tmpdir"
 require "fileutils"
 require_relative "../scripts/check_site"
 require_relative "../_plugins/dax"
+require "jekyll"
+require_relative "../_plugins/series"
 
 class SiteCheckTest < Minitest::Test
   def setup
@@ -76,6 +78,21 @@ class SiteCheckTest < Minitest::Test
     HTML
     @checker.check_query_reduction_redirect("/same-model-different-workload/", html)
     assert_equal ["/same-model-different-workload/: incorrect redirect target"], @checker.errors
+  end
+
+  def test_full_title_leads_with_the_episode_only_for_series_posts
+    post = { "title" => "Query Reduction", "series" => "Fabric Apps", "series_part" => 1 }
+    assert_equal "Query Reduction | Fabric Apps, Part 1", SeriesTitle.full_title(post)
+    assert_equal "Dax Aggregations Part 1", SeriesTitle.full_title({ "title" => "Dax Aggregations Part 1", "series_part" => 1 })
+  end
+
+  def test_rejects_pages_that_share_a_title
+    %w[one two].each do |name|
+      file = File.join(@directory, "#{name}.html")
+      File.write(file, '<html lang="en"><title>Same</title></html>')
+      @checker.check_html(Pathname(file))
+    end
+    assert_includes @checker.errors, "/two.html: title duplicates /one.html"
   end
 
   def test_dax_highlighting_preserves_table_and_column_names_and_operators

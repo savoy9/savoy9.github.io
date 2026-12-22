@@ -1,20 +1,21 @@
 {% assign description = page.description | default: page.summary | default: site.description %}
+{% assign full_title = page.full_title | default: page.title %}
 {% assign social_image = page.image | default: site.image %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.name | escape }}</title>
+<title>{% if full_title %}{{ full_title | escape }} | {% endif %}{{ site.name | escape }}</title>
 <meta name="description" content="{{ description | strip_html | strip_newlines | escape }}">
 <meta name="author" content="{{ site.author | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.name | escape }}">
-<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:title" content="{{ full_title | default: site.title | escape }}">
 <meta property="og:description" content="{{ description | strip_html | strip_newlines | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="{{ social_image | absolute_url }}">
 <meta property="og:image:alt" content="Alex Dupler: Power BI, DAX, and data modeling">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+<meta name="twitter:title" content="{{ full_title | default: site.title | escape }}">
 <meta name="twitter:description" content="{{ description | strip_html | strip_newlines | escape }}">
 <meta name="twitter:image" content="{{ social_image | absolute_url }}">
 <meta name="twitter:image:alt" content="Alex Dupler: Power BI, DAX, and data modeling">

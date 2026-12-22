@@ -1,7 +1,8 @@
 ---
 layout: post
-title: "Fabric Apps and Performance Optimization"
-subtitle: "Part 2: Query Rewrites"
+title: "Query Rewrites"
+series: "Fabric Apps and Performance Optimization"
+series_part: 2
 date: 2026-11-25
 permalink: /rayfin-performance-query-rewrites/
 summary: "Holding request count, measures, and output shape fixed while letting an agent rewrite DAX table construction on the SpaceParts trend query."
