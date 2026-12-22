@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
+{% unless page.series %}{% assign dax_part = page.series_part %}{% endunless %}
 <article class="post">
   <header class="article-header prose">
-    {% if page.series_part %}<p class="eyebrow">DAX aggregations / Part {{ page.series_part }}</p>{% endif %}
+    {% include series-label.html post=page %}
+    {% if dax_part %}<p class="eyebrow">DAX aggregations / Part {{ dax_part }}</p>{% endif %}
     <h1>{{ page.title }}</h1>
-    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
     <p class="article-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.archived %} <span aria-hidden="true">/</span> Archive{% endif %}</p>
     <ul class="topics" aria-label="Topics">{% for topic in page.topics %}<li>{{ topic }}</li>{% endfor %}</ul>
     {% if page.archived %}
@@ -13,10 +14,10 @@ layout: default
       <strong>From 2019.</strong> These examples and product limitations describe Power BI at the time of writing. They have not been technically re-reviewed and may not reflect current behavior.
     </aside>
     {% endif %}
-    {% if page.series_part %}
+    {% if dax_part %}
     <p class="sample-link"><a href="https://github.com/savoy9/AlexsPublicPowerBIStuff/tree/master/Manual%20Aggregations">Sample models and original test results on GitHub <span aria-hidden="true">&rarr;</span></a></p>
     {% endif %}
-    {% if page.series_part == 1 %}
+    {% if dax_part == 1 %}
     <nav class="contents" aria-label="In this article">
       <strong>In this note</strong>
       <a href="#why">Why</a><a href="#how">How</a><a href="#should">Should you?</a>
@@ -24,9 +25,9 @@ layout: default
     {% endif %}
   </header>
   <div class="entry prose">{{ content }}</div>
-  {% if page.series_part %}
+  {% if dax_part %}
   <nav class="series-nav prose" aria-label="DAX aggregations series">
-    {% if page.series_part == 1 %}
+    {% if dax_part == 1 %}
     <span class="eyebrow">Keep reading / Part 2</span>
     <a href="{{ '/Dax-Aggregations-Part-2/' | relative_url }}">Row level security with delegate access and DAX aggregations &rarr;</a>
     {% else %}

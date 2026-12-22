@@ -8,7 +8,8 @@ description: Notes and experiments on Power BI, DAX aggregations, data modeling,
   <article class="post-summary">
     <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
     <div>
-      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}{% if post.subtitle %} <span class="subtitle">{{ post.subtitle }}</span>{% endif %}</a></h2>
+      {% include series-label.html post=post %}
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <p>{{ post.summary }}</p>
       <ul class="topics" aria-label="Topics">{% for topic in post.topics %}<li>{{ topic }}</li>{% endfor %}</ul>
     </div>

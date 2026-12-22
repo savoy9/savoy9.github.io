@@ -1,7 +1,8 @@
 ---
 layout: post
-title: "Fabric Apps and Performance Optimization"
-subtitle: "Part 1: Query Reduction"
+title: "Query Reduction"
+series: "Fabric Apps and Performance Optimization"
+series_part: 1
 date: 2026-11-20
 permalink: /rayfin-performance-query-reduction/
 summary: Fabric apps can query the same semantic model as a Power BI report, so query reduction becomes a design choice.

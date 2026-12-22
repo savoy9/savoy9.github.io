@@ -29,6 +29,7 @@ class SiteCheck
     @root = Pathname(root).expand_path
     @errors = []
     @documents = {}
+    @titles = {}
   end
 
   def check
@@ -114,6 +115,10 @@ class SiteCheck
     return if route.start_with?("/images/")
     return check_query_reduction_redirect(route, doc) if route == OLD_QUERY_REDUCTION
 
+    title = doc.at_css("title")&.text
+    duplicate = @titles.key(title)
+    expect(duplicate.nil?, route, "title duplicates #{duplicate}")
+    @titles[route] = title
     expect(doc.css("h1").size == 1, route, "expected exactly one H1")
     expect(doc.css("main#main").size == 1 && doc.at_css('a[href="#main"]'), route, "skip-link target missing")
     expect(!doc.at_css('meta[name="description"]')&.[]("content").to_s.strip.empty?, route, "description missing")
@@ -196,6 +201,9 @@ class SiteCheck
     required = name == "sitemap.xml" ? PUBLISHED.keys - ["/404.html"] : PUBLISHED.select { |_, date| date }.keys
     required.each { |route| expect(urls.include?(ORIGIN + route), name, "missing published URL: #{route}") }
     return unless name == "feed.xml"
+
+    titles = xml.xpath("//xmlns:entry/xmlns:title", "xmlns" => namespace).map(&:text)
+    expect(titles.uniq.size == titles.size, name, "duplicate entry titles")
 
     PUBLISHED.each do |route, date|
       next unless date

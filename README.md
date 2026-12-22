@@ -41,8 +41,21 @@ topics: [Power BI, DAX]
 ---
 ```
 
-Only the two original series posts use `series_part`; leave it unset for standalone
-posts. `archived: true` displays the 2019 archive notice; do not apply it to new
+For a post in a series, `title` is the episode title only. Name the series and
+position separately, with the same `series` text on every part:
+
+```yaml
+title: Query Reduction
+series: Fabric Apps and Performance Optimization
+series_part: 1
+```
+
+The home page and post header show the series as a small label above the episode
+title. Browser, social, and feed titles use `Episode | Series, Part N`, built by
+`_plugins/series.rb`. Leave both fields unset for standalone posts. The two 2019 DAX
+posts have `series_part` without `series`, which selects their original navigation.
+
+`archived: true` displays the 2019 archive notice; do not apply it to new
 writing or imply an old post has been technically reviewed. Use fenced `dax` blocks,
 meaningful image alt text, and visible figure
 captions. Keep assets under `images/` and use `relative_url` for internal links.
